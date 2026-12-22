@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- README: stage 3, the last stage of the course, in the roadmap, and a short section about it.
 - `tasks/README.md`: the row of stage 3.
 
 ### Fixed

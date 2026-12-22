@@ -32,7 +32,7 @@ documentation and the tasks for the students.
 | 1     | **A Flash in the Dark**: the toy detector, its data and the tasks about the data ([tasks](tasks/stage1_flash/README.md)) | released (0.1.0) |
 | 2a    | **Normalizing flows in one dimension**: the density model of NPE ([tasks](tasks/stage2a_flows/README.md))                | released (0.2.0) |
 | 2b    | **Neural posterior estimation** (NPE) of the vertex and the energy from the detector response ([tasks](tasks/stage2b_npe/README.md)) | released (0.3.0) |
-| 3     | Reliability of the posteriors: do they hold the truth as often as they claim (coverage, simulation-based calibration), and do events simulated from them look like the data (predictive checks)? With a wrong prior and a wrong simulator | next |
+| 3     | **Reliability of the posteriors**: do they hold the truth as often as they claim, and do events simulated from them look like the data? ([tasks](tasks/stage3_reliability/README.md)) | released (0.4.0) |
 
 The index of the tasks, with the documentation and the guided notebook of every stage, is
 [tasks/README.md](tasks/README.md).
@@ -183,6 +183,8 @@ One directory per stage, indexed in [tasks/README.md](tasks/README.md):
   of conditional flows and the exact posterior of three parameters (N2), the full detector (N3), two modes (N4) and a
   flow from a library (N5), plus the bonus tasks NB1 and NB2. The data can be made on any operating system with
   `python examples/make_npe_data.py`.
+- Stage 3, [tasks/stage3_reliability/](tasks/stage3_reliability/README.md): does 68 % mean 68 % (R1), networks that are
+  too sure of themselves (R2) and a detector that differs from the simulator (R3), plus the bonus tasks RB1 to RB4.
 
 ## Stage 2a: normalizing flows in one dimension
 
@@ -235,6 +237,29 @@ flow = AutoregressiveFlow(obs_dim=64)  # three conditional spline flows, x0 then
 fit(flow, theta, x, epochs=20, val_fraction=1 / 11)  # maximum likelihood on the pairs
 event = simulate(0.5, 0.3, 2.0, seed=7)  # a new event
 samples = flow.sample(to_pairs(event)[1][0], 1000)  # its posterior: [1000, 3] samples
+```
+
+## Stage 3: reliability of the posteriors
+
+A posterior claims how well the vertex and the energy are known. Simulated events, whose truth is known, show whether
+these claims are right: a 68 % interval should hold the truth for 68 % of the events. A real event has no known truth,
+but events simulated from its posterior should look like it.
+
+<p align="center"><img src="docs/img/reliability/coverage_counting.gif" width="760" alt="Animation: the 68 % intervals of 100 simulated events appear one by one, colored by whether they hold the true energy, and the fraction that holds it settles at 68 %"></p>
+
+- [docs/reliability.md](docs/reliability.md): the two checks, explained with animations: the coverage and the rank of
+  the truth (simulation-based calibration), how to read their shapes, overfitting, the predictive check, and what
+  happens when the detector is not the simulator
+- [notebooks/03_reliability.ipynb](notebooks/03_reliability.ipynb): a guided first look at the checks
+- [tasks/stage3_reliability/](tasks/stage3_reliability/README.md): the tasks R1 to R3 and the bonus RB1 to RB4
+
+```python
+from prob_reco_sbi.npe import expected_coverage, posterior_ranks
+
+theta_test, x_test = to_pairs(generate(5000, config=preset("full"), seed=2))  # new events with known truth
+samples = flow.sample(x_test, 1000)  # [1000, 5000, 3]: 1000 posterior samples of every event
+ranks = posterior_ranks(samples, theta_test)  # the fraction of the samples below the truth
+print(expected_coverage(ranks, [0.68, 0.95]))  # how often the 68 % and the 95 % intervals hold the truth
 ```
 
 ## Development
