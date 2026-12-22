@@ -307,7 +307,8 @@ in $(x_0, y_0)$ and in $E$.
 ## Reading a posterior without an exact reference
 
 In the full detector the posterior is read from its samples: on the event display, as contours of the 68 % and 95 %
-regions, and in the plane of $r_0$ and $E$. Whether these posteriors are reliable is the question of the next stage.
+regions, and in the plane of $r_0$ and $E$. Whether these posteriors are reliable is the question of stage 3,
+[reliability.md](reliability.md).
 
 <p align="center"><img src="img/npe/posterior_gallery.png" width="640" alt="Posterior samples on the event display for nine events from the center to the wall, with the true vertex and the barycenter"></p>
 

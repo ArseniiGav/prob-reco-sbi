@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Checks of a posterior with simulated events, whose true parameters are known: `posterior_ranks` (simulation-based
   calibration), `expected_coverage` of the central intervals and `density_ranks` for the highest-density regions.
+- `docs/reliability.md`: the coverage and the rank of the truth, how to read their shapes, overfitting, the
+  predictive check and a detector that differs from the simulator, with animations (`docs/img/reliability/`).
 
 ### Fixed
 
