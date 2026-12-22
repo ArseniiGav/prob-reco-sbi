@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   calibration), `expected_coverage` of the central intervals and `density_ranks` for the highest-density regions.
 - `docs/reliability.md`: the coverage and the rank of the truth, how to read their shapes, overfitting, the
   predictive check and a detector that differs from the simulator, with animations (`docs/img/reliability/`).
+- `notebooks/03_reliability.ipynb`: a guided first look at the checks.
 
 ### Fixed
 
