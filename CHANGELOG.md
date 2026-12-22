@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
+Stage 3 of the course: the reliability of the posteriors.
+
 ### Added
 
 - Checks of a posterior with simulated events, whose true parameters are known: `posterior_ranks` (simulation-based
@@ -21,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - README: stage 3, the last stage of the course, in the roadmap, and a short section about it.
 - `tasks/README.md`: the row of stage 3.
+- `CITATION.cff`: the reliability checks in the abstract.
 
 ### Fixed
 
@@ -174,7 +179,8 @@ First release: the toy detector "A Flash in the Dark" and its data.
   and measured resources per job.
 - `notebooks/00_quickstart.ipynb`: a guided first look at the data.
 
-[Unreleased]: https://github.com/ArseniiGav/prob-reco-sbi/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ArseniiGav/prob-reco-sbi/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ArseniiGav/prob-reco-sbi/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/ArseniiGav/prob-reco-sbi/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ArseniiGav/prob-reco-sbi/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ArseniiGav/prob-reco-sbi/releases/tag/v0.1.0
