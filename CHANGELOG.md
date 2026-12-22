@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/reliability.md`: the coverage and the rank of the truth, how to read their shapes, overfitting, the
   predictive check and a detector that differs from the simulator, with animations (`docs/img/reliability/`).
 - `notebooks/03_reliability.ipynb`: a guided first look at the checks.
+- `tasks/stage3_reliability/README.md`: the tasks of stage 3, R1 to R3 and the bonus RB1 to RB4, with fixed question
+  IDs.
+
+### Changed
+
+- `tasks/README.md`: the row of stage 3.
 
 ### Fixed
 
