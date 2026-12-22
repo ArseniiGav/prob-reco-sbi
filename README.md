@@ -17,12 +17,16 @@ documentation and the tasks for the students.
 <p align="center">
   <img src="docs/img/flash_photons.gif" width="270" alt="Animation of the photons of one event spreading through the toy detector">
   <img src="docs/img/npe/posterior_training.gif" width="520" alt="Animation: the posterior samples of one event on the event display while a network learns them">
+  <img src="docs/img/reliability/same_flash_again.gif" width="794" alt="Animation: the same flash of light is simulated forty times; two networks answer with a region every time; on the left the regions are as large as the scatter of the answers and mostly hold the true vertex, on the right they are tiny and miss it">
   <br>
-  <em>Left: the photons of one event fly out from the vertex at the speed of light in the medium. Scatterings and wall
-  reflections appear as markers, absorbed photons turn gray, and detected photons light up their sensor (black: no
-  light, green: most light). The event has 0.3 MeV, below the energy range of the default prior, so that its few
-  hundred photons can be followed one by one. Right: the posterior of one event while a network learns it, from the
-  spread of the prior to the vertex, with the energy and the loss (stage 2b).</em>
+  <em>Top left: the photons of one event fly out from the vertex at the speed of light in the medium. Scatterings and
+  wall reflections appear as markers, absorbed photons turn gray, and detected photons light up their sensor (black: no
+  light, green: most light). The event has 0.3 MeV, below the energy range of the default prior, so that its few hundred
+  photons can be followed one by one. Top right: the posterior of one event while a network learns it, from the spread
+  of the prior to the vertex, with the energy and the loss (stage 2b). Bottom: can the network be trusted? The same
+  flash is simulated again and again, and two networks say where it was. The regions that the left one claims are as
+  large as the real scatter of its answers: it is reliable. The right one, trained on too few events, claims an error
+  ten times too small (stage 3).</em>
 </p>
 
 ## Course roadmap
@@ -244,11 +248,6 @@ samples = flow.sample(to_pairs(event)[1][0], 1000)  # its posterior: [1000, 3] s
 A posterior claims how well the vertex and the energy are known. Simulated events, whose truth is known, show whether
 these claims are right: a 68 % interval should hold the truth for 68 % of the events. A real event has no known truth,
 but events simulated from its posterior should look like it.
-
-<p align="center"><img src="docs/img/reliability/rain_of_events.gif" width="760" alt="Animation: simulated events fall on two pictures of the detector, blue where the 68 % region of the posterior holds the true vertex and red where it misses it; for the honest network 66 % are blue, for the overfitted one 6 %"></p>
-
-*The same simulated events for two networks: blue if the 68 % region of the posterior holds the true vertex, red if it
-misses it. The network on the right was trained on too few events for too long.*
 
 - [docs/reliability.md](docs/reliability.md): the two checks, explained with animations: the coverage and the rank of
   the truth (simulation-based calibration), how to read their shapes, overfitting, the predictive check, and what

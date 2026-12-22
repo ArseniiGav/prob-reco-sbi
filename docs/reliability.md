@@ -5,6 +5,23 @@ how to check such claims when there is no exact posterior to compare with. The t
 [tasks/stage3_reliability/](../tasks/stage3_reliability/README.md), and the code is part of the package
 `prob_reco_sbi.npe`. The notation is that of [npe.md](npe.md); only $u$ and $\alpha$ get a new meaning here.
 
+## The idea
+
+Repeat a measurement many times, and the results scatter. An error bar is reliable if it is as large as this scatter.
+The same holds for the answer of a network.
+
+<p align="center"><img src="img/reliability/same_flash_again.gif" width="760" alt="Animation: the same flash of light is simulated forty times; two networks answer with a region every time; on the left the regions are as large as the scatter of the answers and mostly hold the true vertex, on the right they are tiny and miss it"></p>
+
+**The same flash, again and again.** The flash is always at the same place, but the photons are random, so the sensors
+count a little differently every time. Two networks answer with a region that should hold the flash with a probability
+of 68 %. On the left the regions are as large as the scatter of the answers, and 27 of 40 hold the true vertex (blue).
+On the right they are far too small, and none of them holds it (red). At the end the two errors are compared. The
+claimed one is the distance within which 68 % of the posterior samples lie. The real one is the distance from the true
+vertex within which 68 % of the answers lie. The left network claims ± 4.5 cm, and its real error is ± 4.6 cm: it is
+reliable. The right one claims ± 0.7 cm, and its real error is ± 7.2 cm.
+
+## Two checks
+
 <p align="center"><img src="img/reliability/two_checks.png" width="760" alt="Scheme of the two checks: coverage on simulated events with known truth, and the predictive check on an observed event"></p>
 
 **Two checks.** The first one counts how often the 68 % interval holds the truth. Every bar is the interval of one
@@ -108,18 +125,12 @@ So a posterior needs two numbers: its coverage and its width.
 
 ## Too few events
 
-<p align="center"><img src="img/reliability/rain_of_events.gif" width="760" alt="Animation: simulated events fall on two pictures of the detector, blue where the 68 % region of the posterior holds the true vertex and red where it misses it; for the honest network 66 % are blue, for the overfitted one 6 %"></p>
-
-**The same events, two networks.** Every drop is a simulated event of the preset `absorb` at its true vertex. It is blue
-if the 68 % region of the posterior, the ellipse with 68 % of the samples, holds the true vertex, and red if it misses
-it. The network on the left was trained on 300 000 events: 66 % of its regions hold the truth. The one on the right was
-trained on 2000 events for too long: only 6 % do.
-
-What went wrong on the right? The loss on the training events falls as long as the training goes on. With few events,
-the network starts to memorize them: it puts a narrow peak on the true parameters of every training event. For a new
-event the peak is just as narrow, but the truth is often not under it. The validation loss, measured on events that are
-not used for the updates, shows when this starts: it stops falling and rises. This is **overfitting**, and it makes a
-network overconfident. The posteriors can become too narrow already a little before the turn.
+The unreliable network of the first animation was trained on only 2000 events. What went wrong? The loss on the training
+events falls as long as the training goes on. With few events, the network starts to memorize them: it puts a narrow
+peak on the true parameters of every training event. For a new event the peak is just as narrow, but the truth is often
+not under it. The validation loss, measured on events that are not used for the updates, shows when this starts: it
+stops falling and rises. This is **overfitting**, and it makes a network overconfident. The posteriors can become too
+narrow already a little before the turn.
 
 <p align="center"><img src="img/reliability/overfitting.gif" width="760" alt="Animation: during a training on 2000 events, the validation loss turns up; the posterior of a training event shrinks onto its true vertex, and the posterior of a new event shrinks just as much and misses its true vertex"></p>
 

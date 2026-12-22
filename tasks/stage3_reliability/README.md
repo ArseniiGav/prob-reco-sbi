@@ -5,7 +5,10 @@ you believe the ± 0.1? For simple events you compared the network with the exac
 there is no exact posterior. This stage shows how to check a posterior without one. All you need are simulated
 events, because for them you know the truth.
 
-<p align="center"><img src="../../docs/img/reliability/coverage_counting.gif" width="760" alt="Animation: the 68 % intervals of 100 simulated events appear one by one, colored by whether they hold the true energy, and the fraction that holds it settles at 68 %"></p>
+<p align="center"><img src="../../docs/img/reliability/same_flash_again.gif" width="760" alt="Animation: the same flash of light is simulated forty times; two networks answer with a region every time; on the left the regions are as large as the scatter of the answers and mostly hold the true vertex, on the right they are tiny and miss it"></p>
+
+*The same flash, simulated again and again. The left network is reliable: the error that it claims is the real scatter
+of its answers. The right one is much too sure of itself.*
 
 - **Core tasks:** R1 to R3 (about 4.5 hours). **Bonus:** RB.
 - **One week, one meeting.** For every section, be ready to explain its figure in your own words and to answer its
@@ -77,6 +80,8 @@ All other symbols are those of [2b](../stage2b_npe/README.md#notation).
 
 ## R1 Does 68 % mean 68 %? (about 1.5 hours)
 
+<p align="center"><img src="../../docs/img/reliability/coverage_counting.gif" width="760" alt="Animation: the 68 % intervals of 100 simulated events appear one by one, colored by whether they hold the true energy, and the fraction that holds it settles at 68 %"></p>
+
 <p align="center"><img src="../../docs/img/reliability/rank_histogram.gif" width="760" alt="Animation: for one event after another, the posterior samples below the true energy are counted, and the event drops into the histogram of the ranks"></p>
 
 **Goal:** find out whether your network is honest, using only events whose truth you know.
@@ -109,8 +114,8 @@ posterior with that of your network. What does a coverage check tell you, and wh
 values at 68 % and 95 % (R1.3); the same two figures for the prior, and both widths (R1.4).
 
 **Hints**
-- The animation at the top of this page shows R1.1, the one above shows R1.2, both for events at the center of the
-  detector with their exact posterior (N1).
+- The first animation above shows R1.1 and the second one R1.2, both for events at the center of the detector with their
+  exact posterior (N1).
 - R1.1: `np.percentile(samples[..., 2], [16, 84], axis=0)` returns both ends of the interval for every event.
 - R1.1: `hit.reshape(50, 100).sum(axis=1)` counts in the 50 blocks, with `hit` true where the interval holds the truth.
   Compare the standard deviation of the 50 counts with $\sigma_p$. The range of chance is about ± 9 events for 100
