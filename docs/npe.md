@@ -25,8 +25,8 @@ Gavrikov et al. (2026); see the [references](#references).
 | simulator | the toy of stage 1 (`flashsim`): it draws observations for given parameters, $x \sim p(x \mid \theta)$ | stage 1; guide |
 | $\mathcal{L}(x \mid \theta)$ | the likelihood as a function of $\theta$, where it has a formula | paper |
 | $\kappa_j(x_0, y_0)$, $\kappa = \sum_j \kappa_j$ | probability that a photon from the vertex is detected by sensor $j$; the light collection | new; stage 1 wrote $Q/(Y E)$ |
-| $\mu_j = Y E\, \kappa_j$ | the expected charge of sensor $j$ | paper (expected counts) |
-| $q(\theta \mid x)$ | the posterior, $q(\theta \mid x) \propto \mathcal{L}(x \mid \theta)\, \pi(\theta)$ | paper |
+| $\mu_j = Y E\ \kappa_j$ | the expected charge of sensor $j$ | paper (expected counts) |
+| $q(\theta \mid x)$ | the posterior, $q(\theta \mid x) \propto \mathcal{L}(x \mid \theta)\ \pi(\theta)$ | paper |
 | $\hat q(\theta \mid x)$ | the posterior estimated by the network; the hat marks a learned density | paper; the guide's $q_\phi(\theta \mid x)$ |
 | $\phi$ | the parameters of the network | guide |
 | $f_\phi$ | the transformation of the flow in the normalizing direction, $z = f_\phi(\theta \mid x)$ | 2a |
@@ -37,7 +37,7 @@ Gavrikov et al. (2026); see the [references](#references).
 | $h(x)$ | the output of the input embedding block, a network that summarizes the observations | new |
 | $\tilde\theta$ | the parameters in unbounded, standardized coordinates (no edges; mean 0 and standard deviation 1 over the training pairs) | new |
 | $\mathcal{L}(\phi)$ | the loss | guide; paper |
-| $D_\mathrm{KL}(q \,\Vert\, \hat q)$ | the forward Kullback-Leibler divergence, in nats | paper; 2a wrote $\mathrm{KL}(p \,\Vert\, q)$ |
+| $D_\mathrm{KL}(q \ \Vert\ \hat q)$ | the forward Kullback-Leibler divergence, in nats | paper; 2a wrote $\mathrm{KL}(p \ \Vert\ q)$ |
 | nat | the unit of KL divergences, entropies and losses computed with the natural logarithm (1 nat ≈ 1.44 bits) | new |
 | $N_\mathrm{flows}$ | the number of flows in a sequence | paper |
 | $K$, $B$ | the number of bins and the bound of a spline | 2a |
@@ -80,12 +80,12 @@ window. The window then slides along $Q$.
 \end{aligned}
 ```
 
-The second line uses Bayes' theorem, $\pi(\theta)\, p(x \mid \theta) = p(x)\, q(\theta \mid x)$, with the evidence
-$p(x) = \int \pi(\theta)\, p(x \mid \theta)\, \mathrm{d}\theta$. The entropy $H$ of the posterior does not depend on
+The second line uses Bayes' theorem, $\pi(\theta)\ p(x \mid \theta) = p(x)\ q(\theta \mid x)$, with the evidence
+$p(x) = \int \pi(\theta)\ p(x \mid \theta)\ \mathrm{d}\theta$. The entropy $H$ of the posterior does not depend on
 $\phi$: the loss is the forward KL divergence of [2a](flows.md#training-maximum-likelihood-is-the-forward-kl-divergence),
 averaged over the observations that the simulator makes. It needs pairs, never the posterior or the likelihood. The
 code takes the mean over a minibatch, a random subset of the pairs for one Adam step; one pass through all training
-pairs is an epoch. In the package, $\theta$ is in m and MeV and $\hat q$ a density per $\mathrm{m}^2\,\mathrm{MeV}$,
+pairs is an epoch. In the package, $\theta$ is in m and MeV and $\hat q$ a density per $\mathrm{m}^2\ \mathrm{MeV}$,
 so the loss can be negative.
 
 ## The conditional flow
@@ -219,7 +219,7 @@ At a fixed vertex every photon is detected with the probability $\kappa$, so the
 $Q \sim \mathrm{Poisson}(Y \kappa E)$. Step by step:
 
 1. Bayes' theorem with the flat prior:
-   $q(E \mid Q) \propto \mathcal{L}(Q \mid E) \propto (Y \kappa E)^{Q}\, e^{-Y \kappa E}$ for
+   $q(E \mid Q) \propto \mathcal{L}(Q \mid E) \propto (Y \kappa E)^{Q}\ e^{-Y \kappa E}$ for
    $E_\mathrm{min} \le E \le E_\mathrm{max}$, and 0 outside.
 2. As a function of $E$, $E^{Q} e^{-Y \kappa E}$ is the density of a Gamma distribution with the shape $Q + 1$ and
    the rate $Y \kappa$, up to a constant (the Gamma density of shape $a$ and rate $b$ is
@@ -233,7 +233,7 @@ E_\mathrm{min} \le E \le E_\mathrm{max},
 ```
 
 with the regularized lower incomplete Gamma function $P(a, t) = \gamma(a, t) / \Gamma(a)$,
-$\gamma(a, t) = \int_0^t s^{a - 1} e^{-s}\, \mathrm{d}s$ (`torch.special.gammainc`, `scipy.special.gammainc`). The KL
+$\gamma(a, t) = \int_0^t s^{a - 1} e^{-s}\ \mathrm{d}s$ (`torch.special.gammainc`, `scipy.special.gammainc`). The KL
 divergence of a learned posterior to it is an integral over $E$, by quadrature as in 2a:
 
 ```math
@@ -258,9 +258,9 @@ with the probability $e^{-s(\alpha) / \lambda_a}$:
 \kappa_j(x_0, y_0) = \frac{1}{2\pi} \int_{A_j} e^{-s(\alpha) / \lambda_a}\, \mathrm{d}\alpha .
 ```
 
-At the center $\kappa_j = a\, e^{-R / \lambda_a} / (2\pi R)$ for a sensor of width $a$. With
+At the center $\kappa_j = a\ e^{-R / \lambda_a} / (2\pi R)$ for a sensor of width $a$. With
 $N \sim \mathrm{Poisson}(Y E)$ photons, each detected independently, the charges are independent,
-$n_j \sim \mathrm{Poisson}(\mu_j)$ with $\mu_j = Y E\, \kappa_j$, and the likelihood splits into the pattern and the
+$n_j \sim \mathrm{Poisson}(\mu_j)$ with $\mu_j = Y E\ \kappa_j$, and the likelihood splits into the pattern and the
 total charge $Q = \sum_j n_j$:
 
 ```math

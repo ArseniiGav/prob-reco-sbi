@@ -22,7 +22,7 @@ F(x) = \sum_k w_k\, \Phi\!\left(\frac{x - \mu_k}{\sigma_k}\right), \qquad
 ```
 
 and therefore its quantile function $F^{-1}$ are known exactly. Its mean is $0.29$, its standard deviation $2.18$
-and its entropy $H(p) = -\int p \log p \,\mathrm{d}x = 1.888$ nats.
+and its entropy $H(p) = -\int p \log p \ \mathrm{d}x = 1.888$ nats.
 
 In the code the parameters are the dictionary `CAMEL`, and any other Gaussian mixture is one line:
 
@@ -93,11 +93,11 @@ where $\phi$ are the parameters of all layers. For many samples the average beco
 ```
 
 The entropy $H(p)$ does not depend on the flow, so maximum likelihood minimizes the forward Kullback-Leibler
-divergence $\mathrm{KL}(p \,\Vert\, q)$. Two consequences:
+divergence $\mathrm{KL}(p \ \Vert\ q)$. Two consequences:
 
 - the expected loss cannot go below $H(p)$ (1.888 nats for the camel). The training loss itself is an average over
   $N$ samples: it fluctuates around $H(p) + \mathrm{KL}$ by about $\mathrm{std}(\log p)/\sqrt{N}$ (0.006 nats
-  for $N = 20\,000$), so it can end below $H(p)$ by chance, and it does so systematically when the flow overfits,
+  for $N = 20\ 000$), so it can end below $H(p)$ by chance, and it does so systematically when the flow overfits,
   i.e. learns the particular samples rather than $p$. To estimate the KL divergence from the loss, subtract the loss
   of the exact density on the same samples, $-\frac{1}{N}\sum_i \log p(x_i)$, rather than $H(p)$: most of the
   fluctuation is then the same in both terms and cancels. On the training samples this estimate is still biased low,
@@ -107,7 +107,7 @@ divergence $\mathrm{KL}(p \,\Vert\, q)$. Two consequences:
 
 The loss needs samples of $p$ and nothing else: never the value of $p(x)$. This is exactly the situation of
 simulation-based inference, where the simulator produces samples $(\theta, x)$ but no density, and it is the training
-that NPE uses. The reverse divergence $\mathrm{KL}(q \,\Vert\, p) = \mathbb{E}_q[\log q - \log p]$, used in variational
+that NPE uses. The reverse divergence $\mathrm{KL}(q \ \Vert\ p) = \mathbb{E}_q[\log q - \log p]$, used in variational
 inference, needs $\log p$ at the model's samples, which a simulator cannot provide (for NPE, $p$ would be the unknown
 posterior itself); it is not used in this course.
 
@@ -136,7 +136,7 @@ parameter count is `transform.n_params`, and `flow.n_params` for a whole flow.
 |---|---|---|---|---|
 | `Affine` | $e^{s} x + t$ | 2 | always | exact |
 | `Planar` | $x + \hat u \tanh(w x + b)$ | 3 | $\hat u w > -1$ | bisection |
-| `Radial` | $x + \hat\beta\,\dfrac{x - x_0}{\hat\alpha + \lvert x - x_0 \rvert}$ | 3 | $\hat\alpha > 0$, $\hat\beta > -\hat\alpha$ | bisection |
+| `Radial` | $x + \hat\beta\ \dfrac{x - x_0}{\hat\alpha + \lvert x - x_0 \rvert}$ | 3 | $\hat\alpha > 0$, $\hat\beta > -\hat\alpha$ | bisection |
 | `RQSpline` | rational-quadratic on $K$ bins in $[-B, B]$, identity outside | $3K - 1$ | by construction | exact |
 | `Sigmoid` | $1/(1 + e^{-x})$ | 0 | always | exact |
 
@@ -329,7 +329,7 @@ task B2 is the toy version of it.
 **The change of variables at work.** The learned map $f(x, \psi)$ (black) sends the
 ²⁴¹Am-Be spectrum (top, log scale, with its narrow line and its broad continuum) to $z \sim \mathcal N(0, 1)$
 (right); the model density is
-$\hat p(x \mid \psi) = \varphi(f(x, \psi))\,|\partial f / \partial x|$, the formula of the
+$\hat p(x \mid \psi) = \varphi(f(x, \psi))\ |\partial f / \partial x|$, the formula of the
 section on the change of variables. Compare with the oracle map of the camel above: a narrow line is a steep piece of
 the map, a continuum a shallow one.
 
@@ -337,7 +337,7 @@ the map, a continuum a shallow one.
 
 **The same picture on the camel.** A 16-bin spline fitted to the 20 000 samples of the camel: its density on top (the
 target dashed), the map $z = f(x)$ in the center and the base on the right. On the left flank of the spike, at
-$x_1 = -2.4$, the map is steep and $q(x_1) = \varphi(z_1)\,f'(x_1) = 0.127 \times 2.82 = 0.356$; on the right flank of
+$x_1 = -2.4$, the map is steep and $q(x_1) = \varphi(z_1)\ f'(x_1) = 0.127 \times 2.82 = 0.356$; on the right flank of
 the hump, at $x_2 = 1.2$, it is shallow and $q(x_2) = 0.347 \times 0.51 = 0.176$. Between the spike and the hump the map
 is almost flat: the slab $x \in [-1.7, -1.0]$ is squeezed into $\Delta z = 0.08$, and the model gives it the same
 probability, 2.9 %, on both axes.
@@ -442,7 +442,7 @@ the quantile-quantile plots with the Kolmogorov-Smirnov test against the base.
 
 **One planar layer.** As $\hat u w$ runs from $-0.95$ to $3$ and then the center $-b/w$ moves (with $w = 2$), the map
 bends into a smooth step and its derivative into a bump or a dip; the right panel shows the density
-$\varphi(f(x))\,f'(x)$ of a flow made of this one layer.
+$\varphi(f(x))\ f'(x)$ of a flow made of this one layer.
 
 <p align="center"><img src="img/flows/anatomy_radial.gif" width="720" alt="Animation: a radial layer, its derivative and the density of a one-layer flow as beta-hat and x0 change"></p>
 

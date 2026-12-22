@@ -139,7 +139,7 @@ a new direction:
   ```math
   p(\alpha) = \frac{\cos\alpha}{2}, \qquad \alpha \in [-\pi/2, \pi/2];
   ```
-- specular (mirror): $\mathbf{u}' = \mathbf{u} - 2 (\mathbf{u} \cdot \mathbf{n}) \, \mathbf{n}$.
+- specular (mirror): $\mathbf{u}' = \mathbf{u} - 2 (\mathbf{u} \cdot \mathbf{n}) \ \mathbf{n}$.
 
 After a reflection the photon restarts 1 µm inside the wall.
 

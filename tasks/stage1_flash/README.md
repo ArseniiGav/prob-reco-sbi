@@ -173,7 +173,7 @@ matter?
   `sample_prior(100_000, preset("full"), rng=1)` (both from `prob_reco_sbi.flash`).
 - For T1.1, compare how many vertices fall into a thin ring near the center and into one of the same width near the
   wall.
-- For T1.2, recall Bayes' theorem, $p(\theta \mid x) \propto p(x \mid \theta)\, p(\theta)$. What happens to the
+- For T1.2, recall Bayes' theorem, $p(\theta \mid x) \propto p(x \mid \theta)\ p(\theta)$. What happens to the
   posterior of an event close to the edge of the prior, for example at $E = 0.6$ MeV or $r_0 = 0.95$ m? What could a
   network trained on this prior say about an event of 8 MeV?
 

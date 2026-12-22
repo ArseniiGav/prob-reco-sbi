@@ -89,8 +89,8 @@ a folder outside the repository.
 | $z$ | the variable of a Gaussian base, $z \sim \mathcal{N}(0, 1)$, with the density $\varphi$ and the CDF $\Phi$ |
 | $u$ | the variable of a uniform base, $u \sim \mathcal{U}(0, 1)$ (in F2, $u$ and $\hat u$ are the parameters of the planar layer, as in the paper) |
 | $p_Z$, $p_U$ | the density of the base: Gaussian ($p_Z = \varphi$) or uniform ($p_U$) |
-| $\mathrm{KL}(p \,\Vert\, q)$ | $\int p \log(p/q)\,\mathrm{d}x \ge 0$, the forward Kullback-Leibler divergence in nats |
-| $H(p)$ | $-\int p(x) \log p(x)\,\mathrm{d}x$, the entropy of the target |
+| $\mathrm{KL}(p \ \Vert\ q)$ | $\int p \log(p/q)\ \mathrm{d}x \ge 0$, the forward Kullback-Leibler divergence in nats |
+| $H(p)$ | $-\int p(x) \log p(x)\ \mathrm{d}x$, the entropy of the target |
 | oracle map | the exact flow of the target: $z = \Phi^{-1}(F(x))$ (Gaussian base) or $u = F(x)$ (uniform base) |
 | $N$ | the number of training samples (20 000) |
 | $K$, $B$ | the number of bins of a spline and its bound: the spline acts on $[-B, B]$ |
@@ -168,7 +168,7 @@ $\log f'(x) = \sum_l \log f_l'(z_{l-1})$. Training minimizes the mean negative l
 ```
 
 Fit an affine flow, $z = e^{s} x + t$ with $\log f'(x) = s$ (the scale $e^{s}$ is positive for every $s$, so the map is
-always invertible): plot the loss against the step and $q$ against $p$, and compute $\mathrm{KL}(p \,\Vert\, q)$. An
+always invertible): plot the loss against the step and $q$ against $p$, and compute $\mathrm{KL}(p \ \Vert\ q)$. An
 affine flow cannot learn the camel: where does its KL floor come from?
 
 **F2.2** Implement the planar transform (Rezende and Mohamed, 2015) in one dimension,

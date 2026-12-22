@@ -120,8 +120,8 @@ a folder outside the repository.
 | simulator | the toy of stage 1 (`flashsim`): it draws observations for given parameters, $x \sim p(x \mid \theta)$ |
 | $\mathcal{L}(x \mid \theta)$ | the likelihood as a function of $\theta$, where it has a formula (N1, N2) |
 | $\kappa_j(x_0, y_0)$, $\kappa = \sum_j \kappa_j$ | probability that a photon from the vertex is detected by sensor $j$; the light collection $\langle Q \rangle / (Y E)$ |
-| $\mu_j = Y E\, \kappa_j$ | the expected charge of sensor $j$ |
-| $q(\theta \mid x)$ | the posterior, $q(\theta \mid x) \propto \mathcal{L}(x \mid \theta)\, \pi(\theta)$ |
+| $\mu_j = Y E\ \kappa_j$ | the expected charge of sensor $j$ |
+| $q(\theta \mid x)$ | the posterior, $q(\theta \mid x) \propto \mathcal{L}(x \mid \theta)\ \pi(\theta)$ |
 | $\hat q(\theta \mid x)$ | the posterior estimated by the network; the hat marks a learned density |
 | $\phi$ | the parameters of the network (all its weights) |
 | $f_\phi$ | the transformation of the flow, in the normalizing direction: $z = f_\phi(\theta \mid x)$ |
@@ -132,7 +132,7 @@ a folder outside the repository.
 | $\psi_i$ | the conditioning variables of factor $i$ of the chain, $\psi_i = (h(x), \tilde\theta_1, \dots, \tilde\theta_{i-1})$ |
 | parameters head | the network that turns $\psi_i$ into the $3K - 1$ parameters of the spline of factor $i$ |
 | $\mathcal{L}(\phi)$ | the loss, $-\sum_{i=1}^{N} \log \hat q(\theta_i \mid x_i)$ over $N$ training pairs (the code takes the mean over a minibatch) |
-| $D_\mathrm{KL}(q \,\Vert\, \hat q)$ | the forward Kullback-Leibler divergence, in nats |
+| $D_\mathrm{KL}(q \ \Vert\ \hat q)$ | the forward Kullback-Leibler divergence, in nats |
 | nat | the unit of KL divergences, entropies and losses computed with the natural logarithm (1 nat ≈ 1.44 bits) |
 | $K$, $B$ | the number of bins and the bound of a spline, as in 2a |
 | $N_\mathrm{flows}$ | the number of flows in a sequence: 1 in every factor of the chain, 3 in zuko's flow |
@@ -172,11 +172,11 @@ $q(E \mid Q)$ is a Gamma distribution cut to the prior range. Write its density 
 of $Q$ to get more events?
 
 **N1.3** *(medium)* The simplest conditional density, a Gaussian: a network maps $\ln Q$ to a mean $m$ and a width
-$s$, $\hat q(E \mid Q) = \mathcal{N}(E;\, m, s^2)$. Train it on the training pairs with minibatches and the loss
+$s$, $\hat q(E \mid Q) = \mathcal{N}(E;\ m, s^2)$. Train it on the training pairs with minibatches and the loss
 $\mathcal{L}(\phi)$. Show the training and validation loss against the epoch, and $\hat q$ against $q$ for the three
 $Q$ of N1.2.
 
-**N1.4** *(easy)* The exact $D_\mathrm{KL}(q \,\Vert\, \hat q)$ by quadrature, against $Q$, for the Gaussian.
+**N1.4** *(easy)* The exact $D_\mathrm{KL}(q \ \Vert\ \hat q)$ by quadrature, against $Q$, for the Gaussian.
 
 **N1.5** *(medium)* The conditional flow: the network now returns the $3K - 1$ parameters of a spline with $K = 16$
 bins, on the standardized energy; same loop. Show $\hat q$ against $q$, and the KL against $Q$ for both models.
@@ -240,7 +240,7 @@ transform, and the posterior of the 8 MeV event (N1.6).
   [`conditional_flow.gif` and `energy_training.gif`](../../docs/npe.md#the-conditional-flow), drawn for the flow with
   the logit of N1.6. The package version is `ConditionalFlow1D(bins=16, unbounded=False)`.
 - N1.6: `energy_to_unbounded(E)` returns $u = \mathrm{logit}[(E - E_\mathrm{min}) / (E_\mathrm{max} - E_\mathrm{min})]$,
-  with $\mathrm{logit}\, p = \log[p / (1 - p)]$, and $\log \lvert \mathrm{d}u/\mathrm{d}E \rvert$: standardize $u$,
+  with $\mathrm{logit}\ p = \log[p / (1 - p)]$, and $\log \lvert \mathrm{d}u/\mathrm{d}E \rvert$: standardize $u$,
   put the flow on it, and add the log-Jacobian to $\log \hat q$. See
   [`coordinates_map.png`](../../docs/npe.md#the-coordinates); the package version is `ConditionalFlow1D(bins=16)`.
   The mass outside the prior: integrate $\hat q$ beyond the limits, or count samples outside. An event of 8 MeV (a
@@ -341,7 +341,7 @@ ratio against $r_0$ for both budgets (N2.6).
   are known when you invert the factors in order. `chain(samples, x_o)` returns $z$ and the log-determinant; compare
   every column of $z$ with $\mathcal{N}(0, 1)$, e.g. with `ks_statistic` of 2a. See
   [`chain_sampling.gif`](../../docs/npe.md#the-chain).
-- N2.3: the loss is $-\log \hat q$ with $\hat q$ a density per $\mathrm{m}^2\,\mathrm{MeV}$, so it can be negative.
+- N2.3: the loss is $-\log \hat q$ with $\hat q$ a density per $\mathrm{m}^2\ \mathrm{MeV}$, so it can be negative.
   `history.epoch`, `history.train_loss`, `history.val_loss` and `history.seconds` hold the curves and the wall time.
   See [`posterior_training.gif`](../../docs/npe.md#the-chain). `save_model` stores only the models of the package:
   save your chain with `torch.save(model.state_dict(), path)`. With the same seeds, and its layers built in the order
@@ -361,7 +361,7 @@ ratio against $r_0$ for both budgets (N2.6).
   increasing. The check: `grid_posterior(charge, "absorb")`; its `x` and `y` are 2D arrays on a grid turned to the
   radial and tangential directions of the vertex.
 - N2.6: `grid_posterior` takes about a second per event; save its results. The width of the vertex posterior is
-  $\sqrt{\mathrm{var}\, x_0 + \mathrm{var}\, y_0}$ (`vertex_width` of the exact one), the same from the samples of
+  $\sqrt{\mathrm{var}\ x_0 + \mathrm{var}\ y_0}$ (`vertex_width` of the exact one), the same from the samples of
   $\hat q$. For the default budget, train the package chain (or yours).
 
 ## N3 The full detector (about 2 hours)
@@ -386,7 +386,7 @@ event display of T4.1, with the true vertex and the charge barycenter.
 of N3.2, the first above 0.9 m. The 68 % and 95 % contours on the display: how do the size and the shape change?
 
 **N3.4** *(medium)* The energy: the samples of the event of N3.3 between 0.45 and 0.55 m in the $(r_0, E)$ plane,
-with the naive energy $Q/k$ of T3.4 and the band $E\, \kappa(r_0) = Q/Y$; the correlation of $E$ and $r_0$.
+with the naive energy $Q/k$ of T3.4 and the band $E\ \kappa(r_0) = Q/Y$; the correlation of $E$ and $r_0$.
 
 **N3.5** *(medium)* Against T3.4: bias and resolution of the posterior mean against $r_0$, with the barycenter and
 $Q/k$ on the same test events.

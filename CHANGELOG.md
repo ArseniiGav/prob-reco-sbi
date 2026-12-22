@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CPU builds of PyTorch: the first multi-threaded call of a math function gave wrong values in the block of one thread,
   which put vertices near the wall outside the disc. The package now runs these functions once on a single thread when
   it is imported (before, only the simulation did).
+- GitHub showed a comma in place of the thin spaces of the formulas in the text of the docs and the task sheets.
 
 ## [0.3.0] - 2026-11-27
 
