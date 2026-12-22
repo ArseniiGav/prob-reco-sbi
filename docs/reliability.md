@@ -108,11 +108,18 @@ So a posterior needs two numbers: its coverage and its width.
 
 ## Too few events
 
-The loss on the training events falls as long as the training goes on. With few events, the network starts to memorize
-them: it puts a narrow peak on the true parameters of every training event. For a new event the peak is just as narrow,
-but the truth is often not under it. The validation loss, measured on events that are not used for the updates, shows
-when this starts: it stops falling and rises. This is **overfitting**, and it makes a network overconfident. The
-posteriors can become too narrow already a little before the turn.
+<p align="center"><img src="img/reliability/rain_of_events.gif" width="760" alt="Animation: simulated events fall on two pictures of the detector, blue where the 68 % region of the posterior holds the true vertex and red where it misses it; for the honest network 66 % are blue, for the overfitted one 6 %"></p>
+
+**The same events, two networks.** Every drop is a simulated event of the preset `absorb` at its true vertex. It is blue
+if the 68 % region of the posterior, the ellipse with 68 % of the samples, holds the true vertex, and red if it misses
+it. The network on the left was trained on 300 000 events: 66 % of its regions hold the truth. The one on the right was
+trained on 2000 events for too long: only 6 % do.
+
+What went wrong on the right? The loss on the training events falls as long as the training goes on. With few events,
+the network starts to memorize them: it puts a narrow peak on the true parameters of every training event. For a new
+event the peak is just as narrow, but the truth is often not under it. The validation loss, measured on events that are
+not used for the updates, shows when this starts: it stops falling and rises. This is **overfitting**, and it makes a
+network overconfident. The posteriors can become too narrow already a little before the turn.
 
 <p align="center"><img src="img/reliability/overfitting.gif" width="760" alt="Animation: during a training on 2000 events, the validation loss turns up; the posterior of a training event shrinks onto its true vertex, and the posterior of a new event shrinks just as much and misses its true vertex"></p>
 
@@ -120,6 +127,13 @@ posteriors can become too narrow already a little before the turn.
 the lowest validation loss at epoch 59 (dotted). Middle: the posterior of one of these 2000 events. Right: the posterior
 of a new event. Both clouds become narrower than the exact posterior (blue). The first one moves onto its star: the
 network knows this event by heart. The second one is just as narrow and misses its star.
+
+<p align="center"><img src="img/reliability/posterior_mosaic.gif" width="760" alt="Animation: sixty tiles, each with the posterior of one new event around its true vertex, during the training; the clouds shrink, and the tiles turn from blue to red when their 68 % region misses the truth"></p>
+
+**Sixty new events at once.** During the same training, every tile is one new event with its true vertex in the middle.
+First the clouds shrink toward the true vertices, and most of the regions hold them (blue). After about epoch 60 the
+network memorizes its training events. The clouds of the new events become small and miss (red): at the end, 1 of the 60
+regions holds the truth.
 
 By default, `fit` leaves the network in the state with the lowest validation loss. Overconfidence is not special to
 this network: Hermans et al. (2022) found it for every method of simulation-based inference that they tested, each on
@@ -150,12 +164,31 @@ A network learns from simulated events, so it knows only the simulator. If the r
 can be wrong, and the network does not notice. If the simulator cannot produce the observed event at all, the guide of
 Deistler et al. (2025) calls this **model misspecification**. A dead sensor is an example.
 
+<p align="center"><img src="img/reliability/photons_dead.gif" width="760" alt="Animation: the photons of one event fly from the vertex to the wall, those that reach six dead sensors are lost; the network sees only the charges, and its posterior appears 44 cm away from the true vertex"></p>
+
+**Why the network is fooled.** Left: the photons of one event fly to the wall. Six sensors in front of the vertex are
+dead, and their photons are lost. Right: what the network gets, the charges of the sensors. It never saw a dead sensor:
+for it, six dark sensors mean that the light is far away. Its posterior is 44 cm from the truth, and it claims ± 4 cm
+(68 % of the samples lie within 4 cm of their median).
+
 <p align="center"><img src="img/reliability/dead_sensors.gif" width="760" alt="Animation: the sensors in front of the vertex die one by one; the posterior stays narrow and moves away from the true vertex, and the observed charges leave the band of the predictive check"></p>
 
-**Dead sensors.** The six sensors in front of the vertex die one by one. The network never saw a dead sensor: for it, a
-dark sensor means a distant vertex. Its posterior stays narrow and moves away from the truth: in the end the vertex is
-44 cm off, and the network claims ± 4 cm (68 % of the samples lie within 4 cm of their median). The predictive check
-needs no truth to see that something is wrong: many charges leave the band.
+**One by one.** The same event, while the six sensors die one after the other. The posterior stays narrow and moves away
+from the truth. The predictive check needs no truth to see that something is wrong: more and more charges leave the
+band.
+
+<p align="center"><img src="img/reliability/walk_past_dead_sensors.gif" width="760" alt="Animation: an event walks on a circle around the detector; the center of its posterior follows it, but in front of three dead sensors it is pushed 21 cm away, while the claimed distance stays at 3 cm"></p>
+
+**A walk past dead sensors.** A typical event (the mean of 200 simulated ones) walks around the detector, and three
+sensors at the top are dead. On the other side of the detector the posterior stays within 4 cm of it. In front of the
+dead sensors it is pushed 21 cm away, and the network still claims ± 3 cm.
+
+<p align="center"><img src="img/reliability/predictive_ring.gif" width="760" alt="Animation: the charges of simulated events, drawn outward from the wall, form a ring around the detector; with all sensors working the observed charges lie in the ring, with two dead sensors many lie outside"></p>
+
+**The predictive check around the detector.** The charge of every sensor is drawn outward from the wall. The events
+simulated from the posterior form a ring that holds 95 % of their charges. Left: all sensors work, and 30 of the 32
+observed charges lie in the ring. Right: two sensors are dead, and only 23 do. No event of the simulator is dark at two
+sensors and bright next to them.
 
 ## What the checks do not see
 

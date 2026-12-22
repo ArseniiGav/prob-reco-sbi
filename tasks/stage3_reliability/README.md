@@ -226,6 +226,8 @@ problem in a real experiment?
 predictive check with less light (R3.4).
 
 **Hints**
+- R3.1: [`photons_dead.gif`](../../docs/reliability.md#when-the-detector-is-not-the-simulator) shows what a dead sensor
+  does to the network.
 - R3.1: a sensor without charge has no hit time (NaN), as in the data of stage 1.
   ```python
   from prob_reco_sbi.flash import load
