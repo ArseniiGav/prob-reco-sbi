@@ -245,7 +245,10 @@ A posterior claims how well the vertex and the energy are known. Simulated event
 these claims are right: a 68 % interval should hold the truth for 68 % of the events. A real event has no known truth,
 but events simulated from its posterior should look like it.
 
-<p align="center"><img src="docs/img/reliability/coverage_counting.gif" width="760" alt="Animation: the 68 % intervals of 100 simulated events appear one by one, colored by whether they hold the true energy, and the fraction that holds it settles at 68 %"></p>
+<p align="center"><img src="docs/img/reliability/rain_of_events.gif" width="760" alt="Animation: simulated events fall on two pictures of the detector, blue where the 68 % region of the posterior holds the true vertex and red where it misses it; for the honest network 66 % are blue, for the overfitted one 6 %"></p>
+
+*The same simulated events for two networks: blue if the 68 % region of the posterior holds the true vertex, red if it
+misses it. The network on the right was trained on too few events for too long.*
 
 - [docs/reliability.md](docs/reliability.md): the two checks, explained with animations: the coverage and the rank of
   the truth (simulation-based calibration), how to read their shapes, overfitting, the predictive check, and what
