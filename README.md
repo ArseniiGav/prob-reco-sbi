@@ -9,9 +9,9 @@
 reconstruct an event is to infer where it happened and how much energy it deposited from the response of a detector.
 Here the aim is the full posterior distribution of these parameters, not only a best estimate. The course starts with
 **A Flash in the Dark**, a photon-transport simulation of a toy two-dimensional scintillation detector with switchable
-optical processes. The later stages train neural posterior estimators on its data and then apply them to an open
-neutrino-telescope benchmark. This repository holds the simulation package `prob_reco_sbi.flash`, the
-one-dimensional normalizing flows `prob_reco_sbi.flows1d`, the neural posterior estimators `prob_reco_sbi.npe`, their
+optical processes. The later stages train neural posterior estimators on its data and then check whether their
+posteriors can be trusted. This repository holds the simulation package `prob_reco_sbi.flash`, the one-dimensional
+normalizing flows `prob_reco_sbi.flows1d`, the neural posterior estimators and their checks `prob_reco_sbi.npe`, the
 documentation and the tasks for the students.
 
 <p align="center">
@@ -33,7 +33,6 @@ documentation and the tasks for the students.
 | 2a    | **Normalizing flows in one dimension**: the density model of NPE ([tasks](tasks/stage2a_flows/README.md))                | released (0.2.0) |
 | 2b    | **Neural posterior estimation** (NPE) of the vertex and the energy from the detector response ([tasks](tasks/stage2b_npe/README.md)) | released (0.3.0) |
 | 3     | Reliability of the posteriors: do they hold the truth as often as they claim (coverage, simulation-based calibration), and do events simulated from them look like the data (predictive checks)? With a wrong prior and a wrong simulator | next |
-| 4     | NPE on NuBench, an open benchmark for event reconstruction in neutrino telescopes ([arXiv:2511.13111](https://arxiv.org/abs/2511.13111)) | later |
 
 The index of the tasks, with the documentation and the guided notebook of every stage, is
 [tasks/README.md](tasks/README.md).

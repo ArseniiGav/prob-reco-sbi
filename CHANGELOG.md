@@ -71,8 +71,8 @@ Stage 2b of the course: neural posterior estimation (NPE) of the vertex and the 
 ### Changed
 
 - zuko is in the `analysis` extra (the library flow of task N5).
-- README: stage 2b in the course roadmap, with stage 3 (the reliability of the posteriors) and stage 4 (NuBench) next;
-  a short section on stage 2b; its posterior animation next to the photon animation at the top.
+- README: stage 2b in the course roadmap, with stage 3 (the reliability of the posteriors) next; a short section on
+  stage 2b; its posterior animation next to the photon animation at the top.
 - `tasks/README.md`: the row of stage 2b.
 - `CITATION.cff`: neural posterior estimation in the abstract.
 - American spelling in the text of the README, docs, task sheets, notebooks and docstrings of stages 1 and 2a; no names changed.
