@@ -34,6 +34,9 @@ train
 reference
     The exact references: :func:`detection_probability`, :func:`energy_posterior`, :func:`energy_evidence`,
     :func:`grid_posterior`, :func:`credible_levels`.
+reliability
+    Checks of a posterior with simulated events: :func:`posterior_ranks`, :func:`expected_coverage`,
+    :func:`density_ranks`.
 """
 
 from .coordinates import (
@@ -59,6 +62,7 @@ from .reference import (
     energy_posterior,
     grid_posterior,
 )
+from .reliability import density_ranks, expected_coverage, posterior_ranks
 from .spline import n_spline_params, rq_knots, rq_spline, rq_spline_inverse
 from .train import History, fit, load_model, mean_loss, save_model
 
@@ -75,11 +79,13 @@ __all__ = [
     "History",
     "PosteriorEstimator",
     "credible_levels",
+    "density_ranks",
     "detection_probability",
     "energy_evidence",
     "energy_from_unbounded",
     "energy_posterior",
     "energy_to_unbounded",
+    "expected_coverage",
     "fit",
     "from_unbounded",
     "grid_posterior",
@@ -91,6 +97,7 @@ __all__ = [
     "n_spline_params",
     "observations",
     "parameter_names",
+    "posterior_ranks",
     "rq_knots",
     "rq_spline",
     "rq_spline_inverse",

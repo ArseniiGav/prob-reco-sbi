@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Checks of a posterior with simulated events, whose true parameters are known: `posterior_ranks` (simulation-based
+  calibration), `expected_coverage` of the central intervals and `density_ranks` for the highest-density regions.
+
 ### Fixed
 
 - Training could stop at its first update with a `nan` loss in a fresh process, on Linux and Windows with the MKL-backed
