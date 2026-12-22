@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Training could stop at its first update with a `nan` loss in a fresh process, on Linux and Windows with the MKL-backed
+  CPU builds of PyTorch: the first multi-threaded call of a math function gave wrong values in the block of one thread,
+  which put vertices near the wall outside the disc. The package now runs these functions once on a single thread when
+  it is imported (before, only the simulation did).
+
 ## [0.3.0] - 2026-11-27
 
 Stage 2b of the course: neural posterior estimation (NPE) of the vertex and the energy.

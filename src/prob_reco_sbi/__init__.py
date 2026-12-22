@@ -11,6 +11,10 @@ npe
     posteriors of the toy where it has a likelihood formula.
 """
 
+from ._cpu_kernels import warm_up_cpu_kernels
+
 __version__ = "0.3.0"
 
 __all__ = ["__version__"]
+
+warm_up_cpu_kernels()

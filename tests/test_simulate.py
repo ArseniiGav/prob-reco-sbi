@@ -226,7 +226,7 @@ def _hash_of_fresh_process(env):
 
 @pytest.mark.slow
 def test_first_simulation_of_a_fresh_process_is_reproducible():
-    """Regression test for the multi-threaded first call of a process (see transport.warm_up_cpu_kernels).
+    """Regression test for the multi-threaded first call of a process (see prob_reco_sbi._cpu_kernels).
 
     This process has simulated before, so its result is the canonical one; every fresh process must reproduce it.
     Marked slow because it starts six interpreters with 16 threads each; the continuous integration runs it.

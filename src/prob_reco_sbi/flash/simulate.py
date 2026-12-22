@@ -13,8 +13,8 @@ Random numbers come from independent streams derived from the seed with :class:`
 stream for what is drawn per event (prior, t0, number of photons, dark noise), which is therefore the same on every
 device and for every chunking, and a :class:`torch.Generator` on the compute device for what is drawn per photon
 (directions, free paths, interactions, time jitter). All output arrays are identical for the same seed, device type,
-chunking, PyTorch build and hardware (see :func:`~prob_reco_sbi.flash.transport.warm_up_cpu_kernels` for the CPU
-detail that keeps the first run of a process identical to later ones).
+chunking, PyTorch build and hardware (see :mod:`prob_reco_sbi._cpu_kernels` for the CPU detail that keeps the first
+run of a process identical to later ones).
 """
 
 from __future__ import annotations

@@ -267,16 +267,16 @@ interactions, time jitter). Consequently:
   thread count and command line where those differ.
 
 Photons are transported in chunks of about `photons_per_chunk` photons (default $2^{21}$ on a CPU and $2^{23}$ on a
-GPU); the value used is stored in every file. Before the first transport in a process, the package evaluates the CPU
-math kernels once single-threaded (`warm_up_cpu_kernels`): without this, the first multi-threaded call of `sin`,
-`cos`, `sqrt` or `log` in a process could compute one thread's block of elements with errors of order $10^{-4}$ (an
-initialization race in the vector math library of the MKL-backed CPU builds of PyTorch), which flips the fate of a few
-photons and, through the random draws of the time jitter, changes the whole realization of that run. On our test
-machine (torch 2.14.1+cpu, 16 threads) the first large kernel call was affected in 13 of 40 fresh processes without
-the warm-up and in 0 of 40 with it, and 105 fresh simulations and command-line runs with the warm-up all reproduced
-the canonical data. The warm-up relies on this behavior of the library; a test of the package starts fresh
-subprocesses to catch a regression (`tests/test_simulate.py`). If you ever see two runs with the same seed disagree,
-please report it with the output of `flashsim info` of both files.
+GPU); the value used is stored in every file. When the package is imported, it evaluates the CPU math kernels once
+single-threaded (`prob_reco_sbi/_cpu_kernels.py`): without this, the first multi-threaded call of `sin`, `cos`, `sqrt`
+or `log` in a process could compute one thread's block of elements with errors of order $10^{-4}$ (an initialization
+race in the vector math library of the MKL-backed CPU builds of PyTorch), which flips the fate of a few photons and,
+through the random draws of the time jitter, changes the whole realization of that run. On our test machine (torch
+2.14.1+cpu, 16 threads) the first large kernel call was affected in 13 of 40 fresh processes without the warm-up and
+in 0 of 40 with it, and 105 fresh simulations and command-line runs with the warm-up all reproduced the canonical
+data. The warm-up relies on this behavior of the library; a test of the package starts fresh subprocesses to catch a
+regression (`tests/test_simulate.py`). If you ever see two runs with the same seed disagree, please report it with the
+output of `flashsim info` of both files.
 
 Two runs with the same seed but different configurations (for example two presets) share the event parameters, the
 photon numbers and the dark noise, so they are paired at the event level. The photon-level random numbers (directions,

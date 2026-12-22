@@ -25,7 +25,7 @@ events (number of photons, emission time, time jitter, dark noise and the per-se
 
 Every random number is drawn from the ``generator`` argument, a :class:`torch.Generator` on the device of the inputs,
 so the result is reproducible for a given seed, device type and batch on the same hardware and PyTorch build (see
-:func:`warm_up_cpu_kernels` for a CPU detail).
+:mod:`prob_reco_sbi._cpu_kernels` for a CPU detail).
 """
 
 from __future__ import annotations
@@ -52,7 +52,6 @@ __all__ = [
     "sample_lambertian_angle",
     "sample_rayleigh_angle",
     "transport",
-    "warm_up_cpu_kernels",
 ]
 
 
@@ -80,31 +79,6 @@ FATES = (
 
 #: Reflected photons restart this far [m] inside the wall, so that the next distance to the wall is well defined.
 NUDGE = 1e-6
-
-_cpu_kernels_warm = False
-
-
-def warm_up_cpu_kernels() -> None:
-    """Run the vectorized CPU math kernels once, single-threaded, before the first multi-threaded transport.
-
-    In a fresh process, the first multi-threaded evaluation of the float32 kernels ``sin``, ``cos``, ``sqrt``, ``log``
-    and ``asin`` can compute one thread's block of elements with a different code path than the other blocks (the
-    one-time initialization of the vector math library races between the threads; seen with the MKL-backed CPU
-    builds of PyTorch). That flips the fates of a few photons at the sensor edges, and since the number of random
-    draws of the time jitter equals the number of detected photons, every later chunk then gets other random numbers:
-    the whole realization differs from a run in a process that has used these kernels before. One small
-    single-threaded call of each kernel beforehand initializes the library without a race. :func:`transport` calls
-    this function for CPU tensors; it does its work once per process and is harmless to call again.
-    """
-    global _cpu_kernels_warm
-    if _cpu_kernels_warm:
-        return
-    x = torch.linspace(0.1, 0.9, 8)
-    for fn in (torch.sin, torch.cos, torch.sqrt, torch.log, torch.asin, torch.exp):
-        fn(x)
-    torch.atan2(x, x)
-    torch.hypot(x, x)
-    _cpu_kernels_warm = True
 
 
 @dataclass
@@ -195,8 +169,6 @@ def transport(
     TransportResult
         Fate, final sensor, path length and numbers of scatterings and reflections of every photon.
     """
-    if x0.device.type == "cpu":
-        warm_up_cpu_kernels()
     geometry, optics = config.geometry, config.optics
     mu_absorb = 1.0 / optics.absorption_length if optics.absorption else 0.0  # absorption coefficient [1/m]
     mu_scatter = 1.0 / optics.scattering_length if optics.scattering else 0.0  # scattering coefficient [1/m]

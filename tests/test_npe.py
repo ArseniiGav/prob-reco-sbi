@@ -142,6 +142,30 @@ def test_coordinate_round_trip():
     assert inside_prior(from_unbounded(wild), tolerance=1e-12).all()
 
 
+@pytest.mark.slow
+def test_first_coordinates_of_a_fresh_process_are_exact():
+    """Regression test for the multi-threaded first call of a process (see prob_reco_sbi._cpu_kernels).
+
+    A process computes the coordinates of 100 000 vertices twice; the second result is the reference. Without the
+    warm-up at import, 31 of 120 processes under load had a wrong first result, 28 of them with nan at the wall: twelve
+    processes miss such an error with a probability of 0.74^12 = 0.03. Marked slow because it starts twelve
+    interpreters with 16 threads each; the continuous integration runs it.
+    """
+    code = (
+        "import torch\n"
+        "from prob_reco_sbi.npe import to_unbounded\n"
+        "torch.set_num_threads(16)\n"
+        "xy = 2 * torch.rand(130_000, 2, generator=torch.Generator().manual_seed(0)) - 1\n"
+        "xy = xy[(xy * xy).sum(-1) < 1]\n"  # uniform in the disc, without a math kernel before to_unbounded
+        "first, second = to_unbounded(xy)[0], to_unbounded(xy)[0]\n"
+        "print(int((first != second).sum()))\n"
+    )
+    run = [sys.executable, "-c", code]
+    processes = [subprocess.Popen(run, stdout=subprocess.PIPE, text=True) for _ in range(12)]
+    n_wrong = [p.communicate(timeout=300)[0].strip() for p in processes]
+    assert n_wrong == ["0"] * 12, n_wrong
+
+
 @pytest.mark.parametrize("dim", [1, 2, 3])
 def test_coordinate_log_jacobian_against_autograd(dim):
     points = [[0.3, -0.2, 1.7], [0.0, 0.0, 0.6], [-0.9, 0.35, 4.8], [1e-7, -2e-7, 2.5], [0.7, 0.69, 3.3]]
